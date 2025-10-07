@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greeting App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Greeting App 😃</h1>
+  <input type="text" id="nameInput" placeholder="Escribe tu nombre">
+  <button onclick="getGreeting()">Enviar</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    async function getGreeting() {
+      const name = document.getElementById('nameInput').value || 'World';
+      try {
+        const response = await fetch(`http://localhost:8080/greeting?name=${name}`);
+        if (!response.ok) throw new Error('Error en la respuesta');
+        const data = await response.json();
+        document.getElementById('result').innerText = data.content;
+      } catch (err) {
+        document.getElementById('result').innerText = '⚠️ Error al conectar con el servidor';
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>
